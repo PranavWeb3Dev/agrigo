@@ -1,1 +1,26 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Kumbh+Sans:wght@300..900&display=swap");
+
 @import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-primary: #00652f;
+  --color-secondary: #65cb3b;
+  --color-dark: #151519;
+  --color-body: #555555;
+  --color-white: #ffffff;
+
+  /* Font Families */
+  --font-heading: "Bricolage Grotesque", sans-serif;
+  --font-body: "Kumbh Sans", sans-serif;
+
+  /* Fluid Typography */
+  --text-h1: clamp(2.5rem, 8.33vw, 7.5rem);
+  --text-h2: clamp(2rem, 3.75vw, 3.375rem);
+  --text-h3: clamp(1.25rem, 2vw, 1.5rem);
+  --text-body-lg: clamp(1rem, 1.25vw, 1.125rem);
+  --text-body: clamp(0.875rem, 1.1vw, 1rem);
+
+  /* Container Width */
+  --container-site: 1320px;
+}
