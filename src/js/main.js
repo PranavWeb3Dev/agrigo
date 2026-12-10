@@ -1,8 +1,30 @@
+import { createIcons, Mail, MapPin } from "lucide";
+
+console.log("Lucide loaded successfully");
+
 async function loadHeader() {
-    const response = await fetch('../../public/components/header.html');
+    const response = await fetch("/components/header.html");
+
+    if (!response.ok) {
+        throw new Error("Header loading failed");
+    }
+
     const headerHTML = await response.text();
-    document.querySelector('#header').innerHTML = headerHTML;
+
+    document.querySelector("#header").innerHTML = headerHTML;
+
+    createIcons({
+        icons: {
+            Mail,
+            MapPin,
+        },
+    });
 }
 
-
-loadHeader();
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        await loadHeader();
+    } catch (error) {
+        console.error(error);
+    }
+});
