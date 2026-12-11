@@ -1,4 +1,4 @@
-<header>
+<header class="relative">
   <div class="w-full bg-primary top-header min-[1440px]:block hidden">
     <div class="max-w-site w-full mx-auto py-2.5 px-4">
       <div class="grid grid-cols-12">
@@ -43,21 +43,34 @@
     </div>
   </div>
   <div class="bottom-header grid grid-cols-12 rounded-b-md shadow-sm">
-    <div class="min-[991px]:col-span-2 col-span-6 px-4 py-3.5 bg-secondary rounded-bl-md">
+    <div class="min-[991px]:col-span-2 col-span-6 px-4 py-3.5 bg-secondary rounded-bl-md flex items-center">
       <figure class="site-log">
         <img src="../../src/media/agrigo-logo.png" alt="Agrigo Logo">
       </figure>
     </div>
     <div class="min-[991px]:col-span-10 col-span-6 min-[991px]:pl-8 pr-4 pl-4 py-3.5 rounded-br-md">
-      <nav class="navigation min-[991px]:flex hidden justify-between">
-        <ul class="list-none flex items-center gap-8">
+      <div class="offcanvas-overlay hidden fixed w-full h-full z-0 bg-black top-0 left-0 opacity-80 transition-all"
+        id="offcanvas">
+      </div>
+      <nav
+        class="navigation min-[991px]:flex-row flex-col min-[991px]:flex hidden justify-between min-[991px]:relative fixed z-20 left-0 bg-white min-[991px]:w-full min-[991px]:max-w-full max-w-96 w-full top-0 min-[991px]:py-0 min-[991px]:px-0 py-10 px-7 min-[991px]:shadow-none shadow-md h-full transition-all"
+        id="navigation">
+        <button id="closeBtn" aria-label="Close navigation"
+          class="cursor-pointer absolute right-5 top-5 min-[991px]:hidden block">
+          <i data-lucide="x" class="w-6 h-6 text-primary"></i>
+        </button>
+        <a class="min-[991px]:hidden block mb-4 pb-5 border-secondary border-b relative z-20" href="#home"><span
+            class="text-5xl uppercase font-semibold text-primary font-heading ">Agrigo</span></a>
+        <ul
+          class="list-none flex min-[991px]:items-center items-start gap-8 min-[991px]:flex-row flex-col min-[991px]:border-none border-b border-primary min-[991px]:pb-0 pb-5">
           <li><a href="#home" class="text-body-lg text-primary font-medium hover:text-secondary">Home</a></li>
           <li><a href="#about" class="text-body-lg text-primary font-medium hover:text-secondary">About</a></li>
           <li><a href="#shop" class="text-body-lg text-primary font-medium hover:text-secondary">Shop</a></li>
           <li><a href="#blog" class="text-body-lg text-primary font-medium hover:text-secondary">Blog</a></li>
           <li><a href="#contact" class="text-body-lg text-primary font-medium hover:text-secondary">Contact</a></li>
         </ul>
-        <div class="flex items-center justify-end gap-8">
+        <div
+          class="flex min-[991px]:items-center items-start justify-end gap-8 min-[991px]:flex-row flex-col min-[991px]:pt-0 pt-5 ">
           <div class="cart-search-container flex gap-5">
             <button aria-label="Shopping cart" class="cursor-pointer">
               <i data-lucide="shopping-cart" class="text-dark w-5 h-5"></i>
@@ -66,13 +79,19 @@
               <i data-lucide="search" class="w-5 h-5 text-dark"></i>
             </button>
           </div>
-          <div class="button-container">
+          <div class="button-container min-[991px]:w-none w-full">
             <button
-              class="py-3 px-8 bg-secondary text-white font-medium text-md uppercase hover:bg-primary rounded-2xl cursor-pointer">Let's
+              class="py-3 px-8 bg-secondary text-white font-medium text-md uppercase hover:bg-primary rounded-2xl cursor-pointer w-full">Let's
               Talk</button>
           </div>
         </div>
       </nav>
+      <div class="menu-bar-container min-[991px]:hidden flex justify-end items-center">
+        <button aria-label="Open navigation" class=" menu cursor-pointer" id="menuBar" aria-expanded="false"
+          aria-controls="navigation">
+          <i data-lucide="menu" class="w-6 h-6 text-primary"></i>
+        </button>
+      </div>
     </div>
   </div>
 </header>
