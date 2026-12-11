@@ -9,7 +9,7 @@
         </div>
         <div class="col-span-7 grid grid-cols-12">
           <div class="col-span-8">
-            <ul class="list-none flex gap-2">
+            <ul class="list-none flex gap-2 justify-end">
               <li class="flex gap-1.5 justify-center items-center">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -23,7 +23,7 @@
                 <!-- Location Icon -->
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                  class="text-white w-[18px]">
+                  class="text-white w-4.5">
                   <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
                   <circle cx="12" cy="10" r="3" />
                 </svg>
@@ -32,11 +32,47 @@
             </ul>
 
           </div>
-          <div class="col-span-4">
-
+          <div class="col-span-4  flex items-center justify-end gap-5">
+            <a href="#"><i data-lucide="facebook" class="text-white font-normal"></i></a>
+            <a href="#"><i data-lucide="instagram" class="text-white font-normal"></i></a>
+            <a href="#"><i data-lucide="linkedin" class="text-white font-normal"></i></a>
+            <a href="#"><i data-lucide="twitter" class="text-white font-normal"></i></a>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+  <div class="bottom-header grid grid-cols-12 rounded-b-md shadow-sm">
+    <div class="min-[991px]:col-span-2 col-span-6 px-4 py-3.5 bg-secondary rounded-bl-md">
+      <figure class="site-log">
+        <img src="../../src/media/agrigo-logo.png" alt="Agrigo Logo">
+      </figure>
+    </div>
+    <div class="min-[991px]:col-span-10 col-span-6 min-[991px]:pl-8 pr-4 pl-4 py-3.5 rounded-br-md">
+      <nav class="navigation min-[991px]:flex hidden justify-between">
+        <ul class="list-none flex items-center gap-8">
+          <li><a href="#home" class="text-body-lg text-primary font-medium hover:text-secondary">Home</a></li>
+          <li><a href="#about" class="text-body-lg text-primary font-medium hover:text-secondary">About</a></li>
+          <li><a href="#shop" class="text-body-lg text-primary font-medium hover:text-secondary">Shop</a></li>
+          <li><a href="#blog" class="text-body-lg text-primary font-medium hover:text-secondary">Blog</a></li>
+          <li><a href="#contact" class="text-body-lg text-primary font-medium hover:text-secondary">Contact</a></li>
+        </ul>
+        <div class="flex items-center justify-end gap-8">
+          <div class="cart-search-container flex gap-5">
+            <button aria-label="Shopping cart" class="cursor-pointer">
+              <i data-lucide="shopping-cart" class="text-dark w-5 h-5"></i>
+            </button>
+            <button aria-label="Search" class="cursor-pointer">
+              <i data-lucide="search" class="w-5 h-5 text-dark"></i>
+            </button>
+          </div>
+          <div class="button-container">
+            <button
+              class="py-3 px-8 bg-secondary text-white font-medium text-md uppercase hover:bg-primary rounded-2xl cursor-pointer">Let's
+              Talk</button>
+          </div>
+        </div>
+      </nav>
     </div>
   </div>
 </header>
