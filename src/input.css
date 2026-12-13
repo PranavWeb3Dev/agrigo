@@ -15,7 +15,7 @@
   --font-body: "Kumbh Sans", sans-serif;
 
   /* Fluid Typography */
-  --text-h1: clamp(2.5rem, 8.33vw, 7.5rem);
+  --text-h1-lg: clamp(2.5rem, 8.33vw, 7.5rem) !important;
   --text-h2: clamp(2rem, 3.75vw, 3.375rem);
   --text-h3: clamp(1.25rem, 2vw, 1.5rem);
   --text-body-lg: clamp(1rem, 1.25vw, 1.125rem);
