@@ -1,26 +1,33 @@
-const taskInput = document.querySelector("#taskInput");
-const addtask = document.querySelector("#addTask");
-const taskList = document.querySelector("#taskList");
+localStorage.setItem("username", "Pranav");
 
-addtask.addEventListener("click", () => {
-  if (taskInput.value.trim() === "") {
-    alert("Please add Task!!!!");
-  } else {
-    let createList = document.createElement("li");
-    let delButton = document.createElement("button");
-    delButton.classList.add("delButton");
-    createList.textContent = taskInput.value;
-    createList.appendChild(delButton);
-    taskList.appendChild(createList);
-    taskInput.value = "";
-  }
+console.log(localStorage.getItem("username"));
+
+let taskLists = ["project", "assignment", "exam"];
+
+let getTasks = JSON.stringify(taskLists);
+
+localStorage.setItem("tasks", getTasks);
+
+const getItems = JSON.parse(localStorage.getItem("tasks"));
+
+getItems.push("JavaScript");
+
+let addNewTask = JSON.stringify(getItems);
+
+localStorage.setItem("tasks", addNewTask);
+
+console.log(JSON.parse(localStorage.getItem("tasks")));
+
+//Delete Items from the ocal storage
+
+const getNewItems = JSON.parse(localStorage.getItem("tasks")) || [];
+
+console.log(getNewItems);
+
+const updatedItems = getNewItems.filter((item) => {
+  return item !== "assignment";
 });
 
-taskList.addEventListener("click", function (event) {
-  if (event.target.closest(".delButton")) {
-    event.target.parentElement.remove();
-  }
-  if (event.target.matches("li")) {
-    event.target.classList.toggle("completed");
-  }
-});
+console.log(updatedItems);
+
+localStorage.setItem("tasks", JSON.stringify(updatedItems));

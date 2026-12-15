@@ -12,9 +12,9 @@
     <div id="header"></div>
     <main class="py-20 max-w-site mx-auto px-4">
         <div class="flex justify-center mb-4">
-            <h1 class="font-heading font-bold">Add Inventory</h1>
+            <h1 class="font-heading font-bold text-h1-lg">Add Inventory</h1>
         </div>
-        <form action="" class="flex justify-center mb-4">
+        <form action="" class="flex flex-wrap justify-center mb-4">
             <div class="max-w-lg">
                 <input type="text" name="Product" id="addProduct" placeholder="Enter Your Product"
                     class="py-3 px-8 w-full border border-secondary focus:outline-none focus:ring-0 focus:border-secondary" />
@@ -24,11 +24,14 @@
                     class="addBtn py-3 px-8 bg-secondary text-white font-body font-medium border border-secondary"
                     id="addTask">
                     Add Product</button></div>
+            <p class="error-message text-body-lg p-2 my-3 bg-red-500 text-white font-body font-medium hidden w-full">
+            </p>
         </form>
-        <ul id="taskList" class="flex justify-center list-none"></ul>
+        <ul id="taskList" class="flex justify-center list-none flex-col items-center"></ul>
     </main>
     <script type="module" src="../../src/js/main.js"></script>
     <script src="../../src/js/inventory.js"></script>
+
 </body>
 
 </html>
