@@ -2,9 +2,25 @@ const addProduct = document.querySelector("#addProduct");
 const addTask = document.querySelector("#addTask");
 const taskList = document.querySelector("#taskList");
 const errorMessage = document.querySelector(".error-message");
+const body = document.querySelector("body");
+let tostifyContainer = document.createElement("div");
+let tostifyMessage = document.createElement("p");
+tostifyContainer.classList.add("tostify-container");
+tostifyContainer.classList.remove("removeTostify");
+tostifyMessage.classList.add("tostify-message");
+tostifyMessage.textContent = "Product Invetory Is Empty";
+tostifyContainer.appendChild(tostifyMessage);
+body.appendChild(tostifyContainer);
 
-const addTaskLists = JSON.parse(localStorage.getItem("products")) || [];
+// Initalize the array
+let addTaskLists = [];
+try {
+  addTaskLists = JSON.parse(localStorage.getItem("products")) || [];
+} catch (error) {
+  console.error("Invalid products data:", error);
+}
 
+// Add the tasks
 addTask.addEventListener("click", (e) => {
   e.preventDefault();
   if (addProduct.value.trim() === "") {
@@ -16,16 +32,31 @@ addTask.addEventListener("click", (e) => {
     addTaskLists.push(newProduct);
     localStorage.setItem("products", JSON.stringify(addTaskLists));
     displaytaskList();
+    checkIventory();
     addProduct.value = "";
-    // newItem.textContent = newProduct;
-    // newItem.appendChild(delButton);
   }
 });
 
+// Display the tasks
 function displaytaskList() {
   taskList.innerHTML = "";
   addTaskLists.forEach((item) => {
     let newItem = document.createElement("li");
+    let newSpan = document.createElement("span");
+    let editText = document.createElement("button");
+    editText.classList.add(
+      "editBtn",
+      "py-2",
+      "px-3",
+      "text-md",
+      "bg-blue-500",
+      "text-white",
+      "font-heading",
+      "font-medium",
+      "hover:bg-700",
+      "rounded-3",
+      "cursor-pointer",
+    );
     newItem.classList.add(
       "listItem",
       "text-body-lg",
@@ -48,21 +79,45 @@ function displaytaskList() {
       "font-medium",
       "hover:bg-700",
       "rounded-3",
+      "cursor-pointer",
     );
     delButton.textContent = "Delete Task";
-    newItem.textContent = item;
+    editText.textContent = "Edit Task";
+    newSpan.textContent = item;
+    newItem.appendChild(newSpan);
     newItem.appendChild(delButton);
+    newItem.appendChild(editText);
     taskList.appendChild(newItem);
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  displaytaskList();
+// Delete the task Functionlity
+
+taskList.addEventListener("click", (event) => {
+  let delButton = event.target.closest(".deletBtn");
+  let updateContent = event.target.closest(".editBtn");
+  if (delButton) {
+    const delArray = Array.from(taskList.children);
+    const listItem = delButton.closest("li");
+    let listIndex = delArray.indexOf(listItem);
+    if (listIndex > -1) {
+      addTaskLists.splice(listIndex, 1);
+      displaytaskList();
+      localStorage.setItem("products", JSON.stringify(addTaskLists));
+      checkIventory();
+    }
+  }
 });
 
-taskList.addEventListener("click", (e) => {
-  if (e.target.closest(".deletBtn")) {
-    let removedItem = e.target.parentElement.textContent;
-    console.log(removedItem);
+function checkIventory() {
+  if (addTaskLists.length === 0) {
+    tostifyContainer.classList.remove("removeTostify");
+  } else {
+    tostifyContainer.classList.add("removeTostify");
   }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  displaytaskList();
+  checkIventory();
 });

@@ -1,0 +1,16 @@
+.tostify-container {
+  position: fixed;
+  top: 140px;
+  right: 50px;
+  max-width: 200px;
+  padding: 20px;
+  background-color: #fff;
+  color: #333;
+  border-radius: 8px 8px 0px 0px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+  border-bottom: 2px solid #65cb3b;
+}
+.removeTostify {
+  display: none;
+}
