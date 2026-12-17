@@ -95,7 +95,6 @@ function displaytaskList() {
 
 taskList.addEventListener("click", (event) => {
   let delButton = event.target.closest(".deletBtn");
-  let updateContent = event.target.closest(".editBtn");
   if (delButton) {
     const delArray = Array.from(taskList.children);
     const listItem = delButton.closest("li");
@@ -107,6 +106,10 @@ taskList.addEventListener("click", (event) => {
       checkIventory();
     }
   }
+  let updateContent = event.target.closest(".editBtn");
+  if (updateContent) {
+    updateTask(updateContent);
+  }
 });
 
 function checkIventory() {
@@ -115,6 +118,14 @@ function checkIventory() {
   } else {
     tostifyContainer.classList.add("removeTostify");
   }
+}
+
+function updateTask(updateContent) {
+  let listContent = updateContent.closest("li");
+  let oldContent = listContent.querySelector("span").textContent;
+  addProduct.value = oldContent;
+  const updateArr = Array.from(taskList.children);
+  console.log(updateArr);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
